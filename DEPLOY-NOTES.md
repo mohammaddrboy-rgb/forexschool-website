@@ -60,6 +60,11 @@ files; it does **not** delete pages that were removed from the repo. Check this 
   and `e03-cover.jpg` … `e06-cover.jpg`; `podcast.html` and `fa/podcast.html` changed (Episode 6 on top) — upload those
   ten files. No CSS/JS change.
 
+## New WhatsApp channel link (2026-11-30)
+- Every "WhatsApp channel" link now points to `https://whatsapp.com/channel/0029VbE6hC2HwXb6TT8JoV2N`. Almost every page
+  changed (footer link) — upload all `*.html`, `fa/`, `lessons/`, `fa/lessons/`, `articles/`, `fa/articles/` and `llms.txt`.
+  No CSS/JS change.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
