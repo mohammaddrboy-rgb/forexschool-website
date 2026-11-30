@@ -53,7 +53,8 @@ Podcast Episode 1 (2026-11-01).
 ## Podcast — STANDING INSTRUCTIONS (owner, 2026-11-01): every new episode = exactly the Episode 1 package
 Full step-by-step + scripts: `_podcast/production/README.md` (synth.py, assemble.py, design.html, render.js,
 bars.py, mkvideo3.sh). Episode data: `_podcast/episodes.py` → `python build-podcast.py` (before build-fa). Media: `assets/podcast/`.
-For each new recording the owner sends (they give the Dari title + subtitle; ask if missing):
+For each new recording the owner sends: the **title comes from the file name**; Claude writes the subtitle + English title/subtitle
+itself (owner, 2026-11-30). Dari letters in uploaded file names arrive as underscores — if so, ask the owner to type the titles.
 1. **Audio**: voice chain (highpass 75 Hz, light afftdn, EQ −2.5 dB@200 Hz / +2.5 dB@3.2 kHz / +2 dB shelf@9 kHz, de-esser,
    compressor 3:1, long pauses trimmed to ~0.6 s) + the SAME original jingle (synth.py: 112 BPM, Am–F–C–G) as intro/outro.
 2. **Website MP3**: −16 LUFS, **96 kbps joint stereo**, cover + ID3 tags → `assets/podcast/forex-school-podcast-eNN.mp3`,
@@ -71,5 +72,8 @@ For each new recording the owner sends (they give the Dari title + subtitle; ask
    plus 2–4 topic-specific tags. Template in `_podcast/production/README.md`.
 Episodes so far: E01 (2026-11-01) «چرا اکثر معامله‌گران تازه‌کار ضرر می‌کنند؟» — سه علت اصلی ضرر‌ده بودن تریدرهای تازه‌کار.
   E02 (2026-11-13) «قانون ریسک ۱ تا ۲ درصد» — چرا این قانون نجات‌دهنده هست (6:57; cover badge «٪»; title split «قانون ریسک» / «۱ تا ۲ درصد»).
+  E03–E06 (2026-11-30): «قمارباز در برابر تریدر» (badge VS), «چرا به جفت ارز پوند-دالر کیبل می‌گویند؟» (£, title 72px),
+  «دالر آمریکا و لقب گرین بک» ($), «فرانک سوئیس و لقب پناهگاه امن» (CHF). Mastering note: after assemble.py the mix needs
+  volume −2.2 dB (social) / −4.5 dB (podcast) before the limiter to hit −14 / −16 LUFS.
 Brand: navy #060C17, orange #FA9939, Vazirmatn/Jakarta fonts, host photo assets/img/founder.jpg (480², keep it small).
 Note: speech-to-text models can't be downloaded here (HuggingFace blocked), so ask the owner for the title/topic.
