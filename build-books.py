@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "_bo
 import books as B  # noqa: E402
 
 FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
-WA = "https://whatsapp.com/channel/0029VbEBu2aKLaHmFI6owX2b"
+WA = "https://whatsapp.com/channel/0029VbE6hC2HwXb6TT8JoV2N"
 
 def read(p): return io.open(p, encoding="utf-8").read()
 def write(p, s): io.open(p, "w", encoding="utf-8").write(s)

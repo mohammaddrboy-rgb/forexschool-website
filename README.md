@@ -152,4 +152,4 @@ Footer of every page: WhatsApp, Telegram (`t.me/+Ek6wSd8_64Y1Nzg0`), Facebook (g
 
 Done: Founder section (photo `assets/img/founder.jpg` + bio, EN/FA); Telegram/Facebook/Instagram links; economic calendar and risk calculator are real pages.
 
-WhatsApp channel: https://whatsapp.com/channel/0029VbEBu2aKLaHmFI6owX2b
+WhatsApp channel: https://whatsapp.com/channel/0029VbE6hC2HwXb6TT8JoV2N
