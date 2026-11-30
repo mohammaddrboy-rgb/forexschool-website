@@ -55,6 +55,11 @@ files; it does **not** delete pages that were removed from the repo. Check this 
 - New files `assets/podcast/forex-school-podcast-e02.mp3` (5.1 MB) and `assets/podcast/e02-cover.jpg`;
   `podcast.html` and `fa/podcast.html` changed (Episode 2 on top) — upload those four files. No CSS/JS change.
 
+## Podcast Episodes 3–6 (2026-11-30)
+- New files in `assets/podcast/`: `forex-school-podcast-e03.mp3` … `forex-school-podcast-e06.mp3` (5.6 / 4.2 / 3.8 / 5.0 MB)
+  and `e03-cover.jpg` … `e06-cover.jpg`; `podcast.html` and `fa/podcast.html` changed (Episode 6 on top) — upload those
+  ten files. No CSS/JS change.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
