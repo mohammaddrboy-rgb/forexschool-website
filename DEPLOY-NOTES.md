@@ -73,6 +73,10 @@ files; it does **not** delete pages that were removed from the repo. Check this 
   (prev/next link) and `sitemap.xml` changed — upload `articles/`, `fa/articles/`, `articles.html`, `fa/articles.html`,
   `sitemap.xml`. No CSS/JS change. (The server is a git checkout: `git pull` in the web root does all of this.)
 
+## New testimonial (2026-12-01)
+- Monika Haidari (Kabul) added to the home-page carousel and Student Stories; student count 22 → 23.
+  Upload `index.html`, `students.html`, `fa/index.html`, `fa/students.html`. No CSS/JS change.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
