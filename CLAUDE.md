@@ -64,6 +64,8 @@ itself (owner, 2026-11-30). Dari letters in uploaded file names arrive as unders
    Episode number in the ring («قسمت دوم», …), Dari title with one key word highlighted, English title, host photo.
 4. **Social video** (−14 LUFS, `mkvideo3.sh`, CRF 24, 20 fps, AAC 128 kbps — scrolling orange level-bars, NOT the raw
    waveform; owner wants SMALL files with no visible quality loss): the full episode 1:1 (≈ 1.7 MB/min; E01 was 30.8 MB).
+   Then embed the 1080² Instagram image as the MP4's cover thumbnail (`-map 0 -map 1 -c copy -disposition:v:1 attached_pic`).
+   Deliver per episode: MP4 + 1080² Instagram image + 1080×1920 Reel cover.
    **NO teasers** for future episodes (owner, 2026-11-02) — E01 had a Reel + square teaser, don't make them again.
 5. **Deliver** the files in the chat with SendUserFile `display: "render"` (owner: "in the chat, not in the outputs").
 6. **Always give a ready-to-paste caption + hashtags** (Dari first, short English line optional) for Instagram and the
