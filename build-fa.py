@@ -49,6 +49,7 @@ NEW_HEAD = ("<script>(function(){var fa=location.pathname.indexOf('/fa/')!==-1;"
             "var d=document.documentElement;d.lang=fa?'fa':'en';d.dir=fa?'rtl':'ltr';})();</script>")
 
 pages = sorted(f for f in glob.glob("*.html") if f != "404.html") + sorted(glob.glob("lessons/*.html")) + sorted(glob.glob("articles/*.html"))
+pages = [p.replace("\\", "/") for p in pages]   # Windows glob returns backslashes; URLs need "/"
 
 def en_url(fn):  return BASE + "/" if fn == "index.html" else BASE + "/" + fn
 def fa_url(fn):  return BASE + "/fa/" if fn == "index.html" else BASE + "/fa/" + fn
@@ -76,7 +77,7 @@ for fn in pages:
 os.makedirs("fa/lessons", exist_ok=True)
 os.makedirs("fa/articles", exist_ok=True)
 for old in glob.glob("fa/lessons/*.html") + glob.glob("fa/articles/*.html"):   # drop pages whose English source is gone
-    if old[3:] not in pages:
+    if old.replace("\\", "/")[3:] not in pages:
         os.remove(old)
 for fn in pages:
     t = io.open(fn, encoding="utf-8").read()
