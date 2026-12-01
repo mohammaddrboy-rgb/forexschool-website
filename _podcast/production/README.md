@@ -16,6 +16,7 @@ Needs ffmpeg, Python 3 with numpy + scipy, and Node + Playwright (Chromium) for 
    visualiser (`bars.py`, piped in as raw frames), x264 veryslow, AAC 128 kbps. ~1.7 MB/min, about 5x smaller than the
    old raw-waveform version (`mkvideo.sh`, kept for reference) at the same sharpness — the owner wanted small uploads.
    - square: `100 706 880 110 73 840 933` · reel: `100 1300 880 150 73 1490 933`
+   - then embed the cover as the MP4 thumbnail: `ffmpeg -i full.mp4 -i instagram.jpg -map 0 -map 1 -c copy -disposition:v:1 attached_pic -movflags +faststart out.mp4`
    - (E01 only) teaser = first ~75 s cut at a pause + the outro's final chord. **No teasers from E02 on** (owner).
 6b. **Reel cover** (1080×1920 JPG): `node render-rc.js` → `rc-bg.png` (design.html `#reelcover`: content inside Instagram's
    3:4 grid crop, no progress track); take one lively bars frame (`python bars.py episode_master.wav 20 880 150 | ffmpeg … select=eq(n\,520)`)
