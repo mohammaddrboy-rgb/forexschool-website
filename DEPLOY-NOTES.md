@@ -65,6 +65,14 @@ files; it does **not** delete pages that were removed from the repo. Check this 
   changed (footer link) — upload all `*.html`, `fa/`, `lessons/`, `fa/lessons/`, `articles/`, `fa/articles/` and `llms.txt`.
   No CSS/JS change.
 
+## New articles (2026-12-01)
+- 4 new pages in `articles/` and `fa/articles/`: `japanese-candlesticks-for-beginners`,
+  `how-to-identify-a-trend-moving-averages`, `interest-rates-and-currencies-central-banks`,
+  `trading-psychology-fear-greed-revenge-trading` (.html). New topic filter "Trading psychology" on the Articles page.
+  `articles.html`, `fa/articles.html`, `articles/support-and-resistance.html`, `fa/articles/support-and-resistance.html`
+  (prev/next link) and `sitemap.xml` changed — upload `articles/`, `fa/articles/`, `articles.html`, `fa/articles.html`,
+  `sitemap.xml`. No CSS/JS change. (The server is a git checkout: `git pull` in the web root does all of this.)
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
