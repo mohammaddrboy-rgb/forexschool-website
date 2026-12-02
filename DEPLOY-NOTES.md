@@ -77,6 +77,11 @@ files; it does **not** delete pages that were removed from the repo. Check this 
 - Monika Haidari (Kabul) added to the home-page carousel and Student Stories; student count 22 → 23.
   Upload `index.html`, `students.html`, `fa/index.html`, `fa/students.html`. No CSS/JS change.
 
+## 7 new testimonials (2026-12-02)
+- Azizullah Fakoori (Uruzgan), Ahmad Hamed Ziayee (Kabul), M. A. H. (Ghazni), Sharif Hasani (Ghazni), Rahim Ranjbar (Tehran),
+  Safar Ali Amiri (Mashhad), Mojtaba Danesh (Daikundi) — home-page carousel + Student Stories; 30 students from 11 cities.
+  Upload `index.html`, `students.html`, `fa/index.html`, `fa/students.html`. No CSS/JS change.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
