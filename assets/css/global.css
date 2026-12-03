@@ -2198,7 +2198,7 @@ html[lang="fa"] .wa-fab { font-family: var(--font-dari); }
 .bk-guides h4 { display: flex; align-items: center; gap: 0.55rem; font-size: 0.98rem; color: var(--text); margin-bottom: 0.25rem; }
 .bk-guides h4 .bk-ic { width: 20px; height: 20px; fill: var(--brand-2); flex: none; }
 .bk-guides-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.9rem; }
-.bk-guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+.bk-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.9rem; }
 .bk-guide { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
 .bk-guide-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
 .bk-guide-body { display: flex; flex-direction: column; gap: 0.45rem; flex: 1; padding: 0.9rem 1rem 1rem; }
