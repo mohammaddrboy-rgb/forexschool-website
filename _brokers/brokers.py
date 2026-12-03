@@ -30,7 +30,7 @@ TIERS = {
 #     register_url="https://...",           # OPTIONAL: registration / sign-up link from the owner —
 #                                           # shows an "Open an account" button (row + details).
 #     color="#FFDE02", ink="#1A1A1A",       # logo-badge background / letter colour
-#     tier="mix",                           # one of TIERS above
+#     tier="mix",                           # one of TIERS above, or None for no badge
 #     tagline=("One-line summary.", "خلاصهٔ یک‌خطی."),
 #     chips=[("From $10", "از ۱۰ دلار"), ("MT4 · MT5", "MT4 · MT5")],
 #     clusters=[                            # boxes; icons: shield, coins, screen, wallet
@@ -64,7 +64,7 @@ dict(
     url="https://tradertok.com/",
     register_url="https://client.tradertok.com/#/auth/register?utm_campaign=xp1.G3GSAY3NX6&ad_group=LEVERATE",
     color="#D32F2F", ink="#FFFFFF",
-    tier="off",
+    tier=None,                              # no regulation badge (owner, 2026-12-03)
     tagline=("Mauritius-licensed broker with MetaTrader 5, Farsi support and a $100 minimum deposit.",
              "بروکر دارای جواز موریشس با متاتریدر ۵، پشتیبانی فارسی و حداقل واریز ۱۰۰ دلار."),
     chips=[("From $100", "از ۱۰۰ دلار"), ("MT5", "MT5"), ("0 commission", "بدون کمیسیون")],
@@ -106,7 +106,7 @@ dict(
           ("Low $100 minimum deposit and zero commission", "حداقل واریز پایین ۱۰۰ دلار و بدون کمیسیون"),
           ("MetaTrader 5 on desktop, mobile and the web", "متاتریدر ۵ روی دسکتاپ، موبایل و وب"),
           ("Cent account with zero swap — practise with small real amounts", "حساب سنت با سواپ صفر — تمرین با مبالغ کوچک واقعی"),
-          ("Step-by-step Dari guides for registration and deposits (below)", "راهنمای قدم‌به‌قدم به دری برای ثبت‌نام و واریز (پایین)")],
+          ("Step-by-step Dari guides: registration, deposit and connecting to MT5 (below)", "راهنمای قدم‌به‌قدم به دری: ثبت‌نام، واریز و اتصال به متاتریدر ۵ (پایین)")],
     cons=[("Offshore regulation only (FSC Mauritius) — less client protection than top-tier regulators", "فقط نظارت آفشور (<bdi>FSC</bdi> موریشس) — حمایت از مشتری کمتر از ناظران سطح یک"),
           ("A young company (founded 2025) with a short track record", "شرکت جوان (تأسیس ۲۰۲۵) با سابقهٔ کوتاه"),
           ("Spreads from 1.8 pips are wider than raw-spread accounts at bigger brokers", "اسپرد از ۱.۸ پیپ، بیشتر از حساب‌های Raw Spread بروکرهای بزرگ‌تر است"),
@@ -125,6 +125,11 @@ dict(
                    "ساخت اکانت ریل در Wallet، پیدا کردن نمبر اکانت و پسورد متاتریدر، و واریز با ارز دیجیتال (تتر)."),
              pdf="/assets/brokers/tradertok/tradertok-real-account-and-deposit-guide.pdf",
              video="/assets/brokers/tradertok/tradertok-real-account-and-deposit-guide.mp4"),
+        dict(title=("3 · Connect your account to MetaTrader 5", "۳ · اتصال اکانت به متاتریدر ۵"),
+             desc=("Install MetaTrader 5 (mobile or desktop), find the server “Amber Rock Trade Ltd” and log in with your account number and password.",
+                   "نصب متاتریدر ۵ (موبایل یا دسکتاپ)، پیدا کردن سرور «<bdi>Amber Rock Trade Ltd</bdi>» و ورود با نمبر اکانت و پسورد."),
+             pdf="/assets/brokers/tradertok/tradertok-connect-metatrader5-guide.pdf",
+             video="/assets/brokers/tradertok/tradertok-connect-metatrader5-guide.mp4"),
     ],
     guides_lang=("in Dari", "به دری"),
 ),

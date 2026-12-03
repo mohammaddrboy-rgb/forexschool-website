@@ -43,7 +43,9 @@ def icon(name):
     return '<svg class="bk-ic" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % ICONS[name]
 
 def broker_item(b, i):
-    tier_en, tier_fa = B.TIERS[b["tier"]]
+    tier = ""
+    if b.get("tier"):
+        tier = '<span class="bk-tier bk-tier-%s">%s</span>' % (b["tier"], bi(B.TIERS[b["tier"]]))
     initials = "".join(w[0] for w in b["name"].split())[:2].upper()
     chips = "".join('<span class="bk-chip">%s</span>' % bi(c) for c in b["chips"])
     boxes = []
@@ -94,7 +96,7 @@ def broker_item(b, i):
               <span class="bk-logo" style="--bk-bg:%(color)s;--bk-ink:%(ink)s" aria-hidden="true">%(initials)s</span>
               <span class="bk-name-wrap"><span class="bk-name latin">%(name)s</span><span class="bk-tag">%(tagline)s</span></span>
             </span>
-            <span class="bk-meta"><span class="bk-tier bk-tier-%(tier)s">%(tierlabel)s</span>%(chips)s</span>
+            <span class="bk-meta">%(tier)s%(chips)s</span>
             <span class="acc-icon" aria-hidden="true">+</span>
           </button>
           <div class="acc-panel" id="bk-%(id)s" role="region">
@@ -112,7 +114,7 @@ def broker_item(b, i):
           </div>%(reg)s
         </div>""" % {
         "reg": reg, "reg_in": reg_in, "guides": guides, "id": b["id"], "color": b["color"], "ink": b["ink"], "initials": initials, "name": b["name"],
-        "tagline": bi(b["tagline"]), "tier": b["tier"], "tierlabel": bi((tier_en, tier_fa)), "chips": chips,
+        "tagline": bi(b["tagline"]), "tier": tier, "chips": chips,
         "boxes": "".join(boxes), "pros_t": bi(("Strengths", "نقاط قوت")), "cons_t": bi(("Watch out for", "نکات قابل توجه")),
         "pros": pros, "cons": cons, "best_t": bi(("Best for:", "مناسب برای:")), "best": bi(b["best"]),
         "url": b["url"], "visit": bi(("Official website", "وب‌سایت رسمی")),

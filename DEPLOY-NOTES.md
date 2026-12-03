@@ -101,6 +101,12 @@ files; it does **not** delete pages that were removed from the repo. Check this 
   `fa/`, `lessons/`, `fa/lessons/`, `articles/`, `fa/articles/`, `sitemap.xml` and `assets/css/global.css`.
 - `_brokers/` is source data only — do not upload it (as before).
 
+## Brokers: TraderTok update (2026-12-03, second)
+- Regulation badge removed; 3rd guide added — new files `assets/brokers/tradertok/tradertok-connect-metatrader5-guide.pdf`,
+  `.mp4` and `.jpg` (~7 MB). `assets/css/global.css` changed again and every HTML page now has `?v=20261203b` —
+  upload all `*.html`, `fa/`, `lessons/`, `fa/lessons/`, `articles/`, `fa/articles/`, `assets/css/global.css` and the
+  whole `assets/brokers/tradertok/` folder.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
