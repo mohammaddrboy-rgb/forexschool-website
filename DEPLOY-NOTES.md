@@ -90,6 +90,10 @@ files; it does **not** delete pages that were removed from the repo. Check this 
 - Tawfiq (Kabul) — home-page carousel + Student Stories; 32 students from 11 cities.
   Upload `index.html`, `students.html`, `fa/index.html`, `fa/students.html`. No CSS/JS change.
 
+## New testimonial (2026-12-03, second)
+- Mohammadi (Mazar-i-Sharif) — home-page carousel + Student Stories; 33 students from 12 cities.
+  Upload `index.html`, `students.html`, `fa/index.html`, `fa/students.html`. No CSS/JS change.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
