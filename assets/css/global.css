@@ -2192,7 +2192,22 @@ html[lang="fa"] .wa-fab { font-family: var(--font-dari); }
 /* "Open an account" strip under a broker row — only when the broker has a register_url */
 .bk-reg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; padding: 0.75rem 1.2rem; border-top: 1px solid rgba(250, 153, 57, 0.25); background: linear-gradient(90deg, rgba(250, 153, 57, 0.1), transparent 70%); }
 .bk-reg p { color: var(--text); font-weight: 600; font-size: 0.95rem; }
-.bk-reg-btn { padding: 0.6rem 1.3rem; font-size: 0.92rem; }
+.bk-reg-btn { padding: 0.7rem 1.5rem; font-size: 1rem; font-weight: 800; box-shadow: 0 0 0 4px rgba(250, 153, 57, 0.18), 0 12px 28px -12px rgba(250, 153, 57, 0.75); }
+.bk-foot-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.bk-guides { margin-top: 1rem; padding: 1.05rem 1.15rem; border-radius: var(--radius-sm); border: 1px solid rgba(250, 153, 57, 0.3); background: linear-gradient(135deg, rgba(250, 153, 57, 0.07), transparent 60%), var(--bg-2); }
+.bk-guides h4 { display: flex; align-items: center; gap: 0.55rem; font-size: 0.98rem; color: var(--text); margin-bottom: 0.25rem; }
+.bk-guides h4 .bk-ic { width: 20px; height: 20px; fill: var(--brand-2); flex: none; }
+.bk-guides-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.9rem; }
+.bk-guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+.bk-guide { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.bk-guide-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.bk-guide-body { display: flex; flex-direction: column; gap: 0.45rem; flex: 1; padding: 0.9rem 1rem 1rem; }
+.bk-guide h5 { margin: 0; font-size: 0.98rem; color: var(--text); }
+.bk-guide p { flex: 1; margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+.bk-guide-dl { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
+.bk-dl { gap: 0.4rem; padding: 0.45rem 0.85rem; font-size: 0.84rem; }
+.bk-dl .bk-ic { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.bk-dl-size { opacity: 0.65; font-weight: 500; }
 .bk-empty { margin-inline: auto; max-width: 720px; }
 .bk-empty p { margin-bottom: 0; }
 .bk-note { margin-top: 1.75rem; }
@@ -2206,6 +2221,7 @@ html[lang="fa"] .wa-fab { font-family: var(--font-dari); }
   .bk-head .acc-icon { position: absolute; top: 1.15rem; inset-inline-end: 1rem; }
   .bk-meta { max-width: none; justify-content: flex-start; padding-inline-start: calc(48px + 0.9rem); }
   .bk-grid { grid-template-columns: 1fr; }
+  .bk-guide-grid { grid-template-columns: 1fr; }
   .bk-reg-btn { flex: 1 1 100%; justify-content: center; }
   .bk-row { grid-template-columns: 1fr; gap: 0.15rem; }
 }

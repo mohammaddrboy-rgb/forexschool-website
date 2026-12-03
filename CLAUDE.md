@@ -10,8 +10,11 @@ Read `README.md` for how the site is built. Key rules:
   before build-fa. List is EMPTY until the owner sends the first book (owner, 2026-11-02): intro (main focus, author…),
   a couple of summary paragraphs, download link. Only publish files Forex School may share (else use `link`).
   Brokers: edit `_brokers/brokers.py`, then run `python build-brokers.py` before build-fa.
-  The live list is EMPTY on purpose (owner, 2026-10-29) — the page shows "coming soon" until the owner sends broker
-  info; then add each broker (template in the file) with its `register_url` for the "Open an account" button.
+  Live brokers: TraderTok (2026-12-03). EVERY broker follows the same format (owner, 2026-12-03, template in the file):
+  short intro + company/regulation, accounts & costs (spread, commission, swap, leverage), platforms, deposits &
+  withdrawals, pros/cons, "Best for" — only the facts traders need from the owner's material, EN + FA;
+  the owner's sign-up link as `register_url` (a big "Register now" button, never the raw link); the owner's
+  step-by-step PDFs/videos as `guides` → files in `assets/brokers/<id>/` (+ same-name .jpg video poster), downloadable.
   Old profiles (8 brokers) are in `_brokers/archive_2026-10.py` / branch `archive/brokers-v1` — don't republish unasked.
   Testimonials: add them to the carousel in `index.html` only, then run `python build-students.py`
   (before build-fa) — it syncs `students.html` and all student/city counts.

@@ -4,9 +4,10 @@
 
 Each broker is an accordion row (name + plus sign); opening it shows its details grouped
 into boxes (company & regulation, accounts & costs, platforms, deposits & withdrawals),
-pros/cons and a link to the official website. If a broker has a `register_url`, an
-"Open an account" strip stays visible under its row (open or closed), so visitors can sign up
-in one click. With no brokers in the list, the page shows a "coming soon" box instead.
+pros/cons and a link to the official website. If a broker has a `register_url`, a
+"Register now" strip stays visible under its row (open or closed), and the same button sits in the details,
+so visitors can sign up in one click. `guides` (PDF/video files) show as a "Step-by-step guides" block
+with a video player and Download buttons. With no brokers in the list, the page shows a "coming soon" box instead.
 The page shell (head, nav, footer) is copied
 from courses.html so it always matches the rest of the site.
 
@@ -35,6 +36,7 @@ ICONS = {
     "shield": '<path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z"/>',
     "coins": '<path d="M9 4C5.1 4 2 5.3 2 7v10c0 1.7 3.1 3 7 3 1.2 0 2.3-.1 3.3-.4A6 6 0 0 0 22 14c0-2.6-1.7-4.8-4-5.6V7c0-1.7-3.1-3-7-3H9zm0 2c3 0 5 .9 5 1s-2 1-5 1-5-.9-5-1 2-1 5-1zM4 9.6C5.4 10.2 7.1 10.5 9 10.5s3.6-.3 5-.9V8.6c-2 .9-3 2.9-3 5.4v.1c-.6.1-1.3.1-2 .1-3 0-5-.9-5-1V9.6zM16 10a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 14.6c1.4.6 3.1.9 5 .9.6 0 1.3 0 1.9-.1.1.7.4 1.4.7 2-.8.1-1.7.2-2.6.2-3 0-5-.9-5-1v-2z"/>',
     "screen": '<path d="M3 4h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2v9h16V6H4zm2 7 3-3 2 2 4-4 2 2-6 6-2-2-1 1-2-2z"/>',
+    "guide": '<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM11 10v5.2l-2.3-2.3-1.4 1.4L12 19l4.7-4.7-1.4-1.4-2.3 2.3V10h-2z"/>',
     "wallet": '<path d="M4 5h14a2 2 0 0 1 2 2v1h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v12h14v-1h-4a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h4V7H4zm10 3a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h6v-4h-6zm1 1.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/>',
 }
 def icon(name):
@@ -56,8 +58,35 @@ def broker_item(b, i):
             <p>%s</p>
             <a class="btn btn-gold bk-reg-btn" href="%s" target="_blank" rel="noopener sponsored">%s <span aria-hidden="true">↗</span></a>
           </div>""" % (bi(("Ready to start with <span class=\"latin\">%s</span>?" % b["name"], "آماده‌اید با <span class=\"latin\">%s</span> شروع کنید؟" % b["name"])),
-                       b["register_url"], bi(("Open an account", "افتتاح حساب")))
+                       b["register_url"], bi(("Register now", "همین حالا ثبت‌نام کنید")))
     cons = "".join("<li>%s</li>" % bi(c) for c in b["cons"])
+    reg_in = ""
+    if b.get("register_url"):
+        reg_in = '<a class="btn btn-gold bk-site" href="%s" target="_blank" rel="noopener sponsored">%s <span aria-hidden="true">↗</span></a>' % (
+            b["register_url"], bi(("Register now", "همین حالا ثبت‌نام کنید")))
+    guides = ""
+    if b.get("guides"):
+        lang = b.get("guides_lang", ("", ""))
+        cards = []
+        for g in b["guides"]:
+            media, links = "", []
+            if g.get("video"):
+                poster = g.get("poster") or re.sub(r"\.mp4$", ".jpg", g["video"])
+                if not os.path.exists(poster.lstrip("/")): poster = ""
+                media = '<video class="bk-guide-video" controls preload="none" playsinline%s><source src="%s" type="video/mp4"></video>' % (
+                    ' poster="%s"' % poster if poster else "", g["video"])
+            for key, lbl in (("pdf", ("PDF guide", "راهنمای PDF")), ("video", ("Video", "ویدیو"))):
+                if g.get(key):
+                    size = os.path.getsize(g[key].lstrip("/")) / 1e6
+                    links.append('<a class="btn btn-outline bk-dl" href="%s" download>%s%s <span class="bk-dl-size">%s</span></a>' % (
+                        g[key], icon("guide"), bi(lbl), bi(("%.1f MB" % size, "%s مگابایت" % ("%.1f" % size).translate(FA_DIGITS)))))
+            cards.append('<article class="bk-guide">%s<div class="bk-guide-body"><h5>%s</h5><p>%s</p><div class="bk-guide-dl">%s</div></div></article>' % (
+                media, bi(g["title"]), bi(g["desc"]), "".join(links)))
+        guides = '<section class="bk-guides"><h4>%s%s</h4><p class="bk-guides-sub">%s</p><div class="bk-guide-grid">%s</div></section>' % (
+            icon("guide"), bi(("Step-by-step guides", "راهنمای قدم‌به‌قدم")),
+            bi(("Watch or download the %s guides%s — PDF and video." % (b["name"], (" (" + lang[0] + ")") if lang[0] else ""),
+                "راهنماهای %s را ببینید یا دانلود کنید%s — PDF و ویدیو." % (b["name"], (" (" + lang[1] + ")") if lang[1] else ""))),
+            "".join(cards))
     return """
         <div class="acc-item bk-item" id="%(id)s">
           <button class="acc-head bk-head" aria-expanded="false" aria-controls="bk-%(id)s">
@@ -74,15 +103,15 @@ def broker_item(b, i):
               <div class="cmp bk-cmp">
                 <div class="cmp-col cmp-good"><h4>%(pros_t)s</h4><ul>%(pros)s</ul></div>
                 <div class="cmp-col cmp-bad"><h4>%(cons_t)s</h4><ul>%(cons)s</ul></div>
-              </div>
+              </div>%(guides)s
               <div class="bk-foot">
                 <p class="bk-best"><strong>%(best_t)s</strong> %(best)s</p>
-                <a class="btn btn-outline bk-site" href="%(url)s" target="_blank" rel="nofollow noopener">%(visit)s <span aria-hidden="true">↗</span></a>
+                <span class="bk-foot-btns">%(reg_in)s<a class="btn btn-outline bk-site" href="%(url)s" target="_blank" rel="nofollow noopener">%(visit)s <span aria-hidden="true">↗</span></a></span>
               </div>
             </div>
           </div>%(reg)s
         </div>""" % {
-        "reg": reg, "id": b["id"], "color": b["color"], "ink": b["ink"], "initials": initials, "name": b["name"],
+        "reg": reg, "reg_in": reg_in, "guides": guides, "id": b["id"], "color": b["color"], "ink": b["ink"], "initials": initials, "name": b["name"],
         "tagline": bi(b["tagline"]), "tier": b["tier"], "tierlabel": bi((tier_en, tier_fa)), "chips": chips,
         "boxes": "".join(boxes), "pros_t": bi(("Strengths", "نقاط قوت")), "cons_t": bi(("Watch out for", "نکات قابل توجه")),
         "pros": pros, "cons": cons, "best_t": bi(("Best for:", "مناسب برای:")), "best": bi(b["best"]),
@@ -133,14 +162,13 @@ def build():
         listing = """
       <div class="bk-listhead">
         <h2 class="section-title">%(list_h)s</h2>
-        <button type="button" class="btn btn-outline bk-toggle-all" aria-pressed="false">%(expand)s</button>
-      </div>
+%(toggle)s      </div>
       <p class="bk-hint">%(hint)s</p>
       <div class="accordion bk-list">%(items)s
       </div>
       <div class="alert alert-warn bk-note"><span class="a-icon" aria-hidden="true">⚠️</span><p>%(note)s</p></div>""" % {
-            "list_h": bi(("Compare %d brokers" % n, "مقایسهٔ %s بروکر" % str(n).translate(FA_DIGITS))),
-            "expand": bi(("Expand all", "باز کردن همه")),
+            "list_h": bi(("Compare %d brokers" % n, "مقایسهٔ %s بروکر" % str(n).translate(FA_DIGITS)) if n > 1 else ("Broker profile", "معرفی بروکر")),
+            "toggle": ('        <button type="button" class="btn btn-outline bk-toggle-all" aria-pressed="false">%s</button>\n' % bi(("Expand all", "باز کردن همه"))) if n > 1 else "",
             "hint": bi(("Tap a broker's name (or the + sign) to see its full details.", "روی نام هر بروکر (یا علامت +) بزنید تا جزئیات کامل آن را ببینید.")),
             "items": items,
             "note": bi(("<strong>Please read:</strong> this information is for education only and is not a recommendation or financial advice. Details were checked in %s, but brokers change their conditions often, and leverage, protection and payment methods depend on which of the broker's companies you are opened under — that depends on your country. Not every broker accepts clients from every country: always confirm on the official website before you deposit. Forex trading carries a high risk of losing money." % B.CHECKED[0],
@@ -195,9 +223,9 @@ def build():
     /* Brokers: "Expand all / Collapse all" for the accordion (single rows use site.js). */
     (function () {
       var btn = document.querySelector('.bk-toggle-all');
-      if (!btn) return;
-      var en = btn.querySelector('.lang-en'), fa = btn.querySelector('.lang-fa');
-      btn.addEventListener('click', function () {
+      if (!document.querySelector('.bk-list')) return;
+      if (btn) btn.addEventListener('click', function () {
+        var en = btn.querySelector('.lang-en'), fa = btn.querySelector('.lang-fa');
         var open = btn.getAttribute('aria-pressed') !== 'true';
         document.querySelectorAll('.bk-list .acc-head').forEach(function (h) {
           h.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -218,6 +246,8 @@ def build():
       var target = null;
       try { target = location.hash && document.querySelector('.bk-list ' + location.hash + ' .acc-head'); } catch (e) {}
       if (target) setTimeout(function () { target.click(); target.scrollIntoView({ block: 'start' }); }, 300);
+      /* only one broker: show its details straight away */
+      else { var heads = document.querySelectorAll('.bk-list .acc-head'); if (heads.length === 1) setTimeout(function () { heads[0].click(); }, 300); }
     })();
   </script>
 </body>"""

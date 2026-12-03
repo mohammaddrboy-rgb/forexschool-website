@@ -94,6 +94,13 @@ files; it does **not** delete pages that were removed from the repo. Check this 
 - Mohammadi (Mazar-i-Sharif) — home-page carousel + Student Stories; 33 students from 12 cities.
   Upload `index.html`, `students.html`, `fa/index.html`, `fa/students.html`. No CSS/JS change.
 
+## Brokers: TraderTok profile (2026-12-03)
+- `brokers.html` / `fa/brokers.html` now show the TraderTok profile ("Register now" button + downloadable guides)
+  instead of "coming soon". New folder `assets/brokers/tradertok/` (2 PDFs, 2 MP4s, 2 JPG posters, ~17 MB) — upload it.
+- `assets/css/global.css` changed and every HTML page has the new asset version `?v=20261203` — upload all `*.html`,
+  `fa/`, `lessons/`, `fa/lessons/`, `articles/`, `fa/articles/`, `sitemap.xml` and `assets/css/global.css`.
+- `_brokers/` is source data only — do not upload it (as before).
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
