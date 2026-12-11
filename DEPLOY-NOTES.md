@@ -107,6 +107,12 @@ files; it does **not** delete pages that were removed from the repo. Check this 
   upload all `*.html`, `fa/`, `lessons/`, `fa/lessons/`, `articles/`, `fa/articles/`, `assets/css/global.css` and the
   whole `assets/brokers/tradertok/` folder.
 
+## Articles: 4 new (2026-12-11)
+- New pages `articles/` + `fa/articles/`: `currency-pairs-explained-majors-minors-exotics.html`,
+  `order-types-market-limit-stop.html`, `fibonacci-retracement-for-beginners.html`, `how-to-build-a-simple-trading-plan.html`.
+- Changed: `articles.html`, `fa/articles.html`, every other page in `articles/` and `fa/articles/` (structured data),
+  `sitemap.xml`. No CSS/JS changes — upload the whole `articles/` and `fa/articles/` folders, both list pages and the sitemap.
+
 ## Files to DELETE from the server
 | Since | File(s) | Why |
 |---|---|---|
