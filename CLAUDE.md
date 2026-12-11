@@ -51,7 +51,8 @@ setting up the email address (`info@forexschool.store` in the footer is still a 
 Done: lesson pages (intro-only, full content archived — see README), Student Stories, more tools, WhatsApp contact,
 Brokers section (profiles on hold), Services page (2026-10-30), Articles (2026-11-01: 6 evergreen; 2026-11-12: +4 —
 support & resistance, stop-loss/take-profit & R:R, trading costs, gold for beginners; 2026-12-01: +4 — candlesticks,
-trends & moving averages, interest rates & central banks, trading psychology (new `psychology` category)),
+trends & moving averages, interest rates & central banks, trading psychology (new `psychology` category); 2026-12-11: +4 — currency
+pairs, order types, Fibonacci retracement, one-page trading plan),
 Podcast Episode 1 (2026-11-01).
 
 ## Podcast — STANDING INSTRUCTIONS (owner, 2026-11-01): every new episode = exactly the Episode 1 package
