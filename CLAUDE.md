@@ -24,8 +24,9 @@ Read `README.md` for how the site is built. Key rules:
 - **Wording (owner, 2026-11-01):** in Dari use «سشن», never «جلسه», for sessions (market sessions and class/service
   sessions alike). Only a central bank's *meeting* (e.g. FOMC) may stay «جلسه».
 - **Workflow agreed with the owner:** make changes on the working branch, open a PR and merge it into
-  `main`; a separate Claude session deploys `main` to the server when the owner asks.
-  Keep `DEPLOY-NOTES.md` up to date whenever a page/file is removed, so the server copy gets cleaned up.
+  `main`; a separate Claude session deploys `main` to the server when the owner asks. Since 2026-12-22 the server's web root
+  is not a git checkout: deploying = merge to `main`, then run `publish-site` on the server (copies only public files and
+  deletes removed pages automatically — see `DEPLOY-NOTES.md`). Still add a short `DEPLOY-NOTES.md` entry per change.
 - **Motion:** GSAP + ScrollTrigger (`assets/vendor/`). Never put CSS `transition: transform` on elements
   GSAP animates; respect `prefers-reduced-motion`.
 

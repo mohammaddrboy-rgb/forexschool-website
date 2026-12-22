@@ -1,9 +1,18 @@
 # Deploy notes (for whoever updates the server)
 
-Deploying = copying the site files from `main` onto the web server. Copying only adds/overwrites
-files; it does **not** delete pages that were removed from the repo. Check this list on every deploy.
+## How to deploy (since 2026-12-22)
+The site runs on a new server. Its web root is **not** a git checkout — don't run `git pull` there.
 
-## Do not upload
+1. Merge the finished work into `main` (PR + merge, as before).
+2. On the server, run the **`publish-site`** command.
+
+`publish-site` takes the latest `main`, copies **only the public files** into the web root and **deletes pages/files that
+were removed from the repo** automatically. There is nothing to upload by hand and no file list to delete by hand.
+
+The change log below is kept as history: the "upload …" lines were instructions for the old manual process, and
+nothing needs to be done for them any more — every deploy is just step 1 + step 2.
+
+## Not public (never copied to the web root — `publish-site` leaves these out)
 - `_archive/` (archived content, not part of the live site)
 - `_lessons/` (lesson source text used by `build-lessons.py`; the built pages are `lessons/` and `fa/lessons/` — DO upload those)
 - `_brokers/` (broker data used by `build-brokers.py`; the built pages are `brokers.html` and `fa/brokers.html` — DO upload those.
@@ -36,7 +45,7 @@ files; it does **not** delete pages that were removed from the repo. Check this 
 
 ## New article (2026-11-02)
 - `articles/triple-central-bank-week-november-2026.html` + `fa/articles/…` (weekly outlook).
-  (It was first published as `…/tradechi-15-triple-central-bank-week.html` — see the delete list below.)
+  (It was first published as `…/tradechi-15-triple-central-bank-week.html` — see "Removed pages" below.)
   `articles.html` / `fa/articles.html` and all article pages changed; every HTML page has asset version `?v=20261102`
   — upload all `*.html`, `fa/`, `lessons/`, `articles/`, `fa/lessons/`, `fa/articles/`, `sitemap.xml`, `assets/css/global.css`.
 
@@ -71,7 +80,7 @@ files; it does **not** delete pages that were removed from the repo. Check this 
   `trading-psychology-fear-greed-revenge-trading` (.html). New topic filter "Trading psychology" on the Articles page.
   `articles.html`, `fa/articles.html`, `articles/support-and-resistance.html`, `fa/articles/support-and-resistance.html`
   (prev/next link) and `sitemap.xml` changed — upload `articles/`, `fa/articles/`, `articles.html`, `fa/articles.html`,
-  `sitemap.xml`. No CSS/JS change. (The server is a git checkout: `git pull` in the web root does all of this.)
+  `sitemap.xml`. No CSS/JS change.
 
 ## New testimonial (2026-12-01)
 - Monika Haidari (Kabul) added to the home-page carousel and Student Stories; student count 22 → 23.
@@ -113,10 +122,10 @@ files; it does **not** delete pages that were removed from the repo. Check this 
 - Changed: `articles.html`, `fa/articles.html`, every other page in `articles/` and `fa/articles/` (structured data),
   `sitemap.xml`. No CSS/JS changes — upload the whole `articles/` and `fa/articles/` folders, both list pages and the sitemap.
 
-## Files to DELETE from the server
+## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
 | 2026-10-01 | `islamic-finance.html`, `fa/islamic-finance.html` | Islamic Finance section removed (archived in `_archive/islamic-finance/`) |
 | 2026-11-02 | `articles/tradechi-15-triple-central-bank-week.html`, `fa/articles/tradechi-15-triple-central-bank-week.html` | Article renamed to `triple-central-bank-week-november-2026.html` (owner: no brand/edition in URLs) — delete if it was uploaded |
 
-After deleting, the old URLs should return the site's 404 page.
+After a deploy, these old URLs should return the site's 404 page.
