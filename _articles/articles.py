@@ -149,7 +149,7 @@ dict(
     sub=("You don't have to sit in front of the chart waiting for the perfect price. The right order type does the waiting for you.",
          "لازم نیست جلوی نمودار بنشینید و منتظر قیمت مناسب بمانید. نوع درست سفارش این انتظار را به جای شما انجام می‌دهد."),
     desc=("Forex order types explained for beginners: market orders, buy limit, sell limit, buy stop and sell stop pending orders, stop-loss and take-profit, slippage, and which order to use in which situation.",
-          "انواع سفارش در فارکس برای تازه‌کاران: سفارش مارکت، سفارش‌های معلق <bdi>Buy Limit</bdi>، <bdi>Sell Limit</bdi>، <bdi>Buy Stop</bdi> و <bdi>Sell Stop</bdi>، حد ضرر و حد سود، اسلیپیج، و اینکه در هر وضعیت از کدام سفارش استفاده کنیم."),
+          "انواع سفارش در فارکس برای تازه‌کاران: سفارش مارکت، سفارش‌های معلق Buy Limit، Sell Limit، Buy Stop و Sell Stop، حد ضرر و حد سود، اسلیپیج، و اینکه در هر وضعیت از کدام سفارش استفاده کنیم."),
     summary=("The difference between market and pending orders, the four pending orders in MT5, and how to choose the right one.",
              "تفاوت سفارش مارکت و سفارش معلق، چهار سفارش معلق در متاتریدر ۵، و چگونه سفارش درست را انتخاب کنیم."),
     key=[("A market order opens a trade right now at the current price.", "سفارش مارکت معامله را همین حالا به قیمت فعلی باز می‌کند."),
