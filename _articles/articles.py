@@ -89,11 +89,11 @@ dict(
 # ---------------------------------------------------------------------------------------------
 dict(
     slug="currency-pairs-explained-majors-minors-exotics", cat="basics", date="2026-12-11", mins=6, icon="💱",
-    title=("Currency Pairs Explained: Base, Quote, Bid, Ask — and Which Pairs to Start With", "جفت ارزها به زبان ساده: ارز پایه، ارز مظنه، <bdi>Bid</bdi> و <bdi>Ask</bdi> — و با کدام جفت‌ها شروع کنیم"),
+    title=("Currency Pairs Explained: Base, Quote, Bid, Ask — and Which Pairs to Start With", "جفت ارزها به زبان ساده: ارز پایه، ارز مظنه، قیمت خرید و فروش — و با کدام جفت‌ها شروع کنیم"),
     sub=("In forex you never buy just one currency — you always trade one against another. Here is how to read a quote and choose your first pairs.",
          "در فارکس هیچ‌وقت فقط یک ارز را نمی‌خرید — همیشه یک ارز را در برابر ارز دیگر معامله می‌کنید. در اینجا می‌خوانید چگونه یک نرخ را بخوانید و نخستین جفت ارزهای خود را انتخاب کنید."),
     desc=("Currency pairs explained for beginners: base and quote currency, what buying and selling a pair means, bid and ask prices, majors, minors (crosses) and exotics, and which pairs are best to start with.",
-          "جفت ارزها برای تازه‌کاران: ارز پایه و ارز مظنه، معنای خرید و فروش یک جفت ارز، قیمت <bdi>Bid</bdi> و <bdi>Ask</bdi>، جفت‌های اصلی، فرعی (کراس) و اگزوتیک، و بهترین جفت‌ها برای شروع."),
+          "جفت ارزها برای تازه‌کاران: ارز پایه و ارز مظنه، معنای خرید و فروش یک جفت ارز، قیمت خرید و فروش (Ask و Bid)، جفت‌های اصلی، فرعی (کراس) و اگزوتیک، و بهترین جفت‌ها برای شروع."),
     summary=("How a currency pair works, what the two prices on your screen mean, the three groups of pairs and why beginners should start with the majors.",
              "یک جفت ارز چگونه کار می‌کند، دو قیمتی که روی صفحه می‌بینید چه معنایی دارند، سه گروه جفت ارزها و چرا تازه‌کاران باید با جفت‌های اصلی شروع کنند."),
     key=[("The first currency is the base, the second is the quote. The price shows how much quote currency buys one unit of the base.", "ارز اول ارز پایه و ارز دوم ارز مظنه است. قیمت نشان می‌دهد برای یک واحد از ارز پایه چه مقدار از ارز مظنه لازم است."),
