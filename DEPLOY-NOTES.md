@@ -122,6 +122,10 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
 - Changed: `articles.html`, `fa/articles.html`, every other page in `articles/` and `fa/articles/` (structured data),
   `sitemap.xml`. No CSS/JS changes — upload the whole `articles/` and `fa/articles/` folders, both list pages and the sitemap.
 
+## New article (2026-12-22)
+- `articles/chart-timeframes-multiple-timeframe-analysis.html` + `fa/…` (EN + FA); article lists, the other article pages
+  (prev/next + structured data) and `sitemap.xml` changed. Deploy: merge to `main`, then run `publish-site`.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
