@@ -126,6 +126,13 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
 - `articles/chart-timeframes-multiple-timeframe-analysis.html` + `fa/…` (EN + FA); article lists, the other article pages
   (prev/next + structured data) and `sitemap.xml` changed. Deploy: merge to `main`, then run `publish-site`.
 
+## Articles: 10 new (2026-12-25)
+- New pages in `articles/` and `fa/articles/`: weekend-gaps-monday-open, rsi-indicator-overbought-oversold-divergence,
+  chart-patterns-double-top-head-and-shoulders, breakout-or-fakeout, nfp-us-jobs-report-explained,
+  risk-on-risk-off-safe-haven-currencies, drawdown-math-losing-and-recovering, overtrading-fewer-better-trades,
+  lot-sizes-standard-mini-micro, how-to-backtest-a-trading-strategy. `articles.html`, `fa/articles.html` and `sitemap.xml` updated.
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
