@@ -35,6 +35,11 @@ Read `README.md` for how the site is built. Key rules:
   branch `archive/islamic-finance` (full site before removal) and `_archive/islamic-finance/`
   (`RESTORE.md` explains exactly what was removed and how to put it back).
 
+## Masters Class (DRAFT — owner reviewing since 2026-12-23, do NOT publish)
+12 Dari PowerPoint lessons + overview deck, sent to the owner in chat. Generator (python-pptx, `engine.py`, `l00.py`, `l01_04.py`…)
+is kept OUT of `main`: restore with `git checkout 966684a -- _masters` (commit on branch `claude/vibrant-hawking-e78l6p`).
+Wait for the owner's approval/sample PPT before changing or uploading anything.
+
 ## Improvement backlog
 - Owner (2026-11-01): do NOT remind them of suggestions after each task any more.
 - Parked idea — "Next class dates" on the Join page (if courses run in groups): not to be built now. Mention it ONLY
@@ -53,7 +58,8 @@ Done: lesson pages (intro-only, full content archived — see README), Student S
 Brokers section (profiles on hold), Services page (2026-10-30), Articles (2026-11-01: 6 evergreen; 2026-11-12: +4 —
 support & resistance, stop-loss/take-profit & R:R, trading costs, gold for beginners; 2026-12-01: +4 — candlesticks,
 trends & moving averages, interest rates & central banks, trading psychology (new `psychology` category); 2026-12-11: +4 — currency
-pairs, order types, Fibonacci retracement, one-page trading plan; 2026-12-22: +1 — chart timeframes),
+pairs, order types, Fibonacci retracement, one-page trading plan; 2026-12-22: +1 — chart timeframes; 2026-12-25: +10 — weekend gaps, RSI, chart patterns, breakouts/fakeouts, NFP,
+risk-on/risk-off, drawdown maths, overtrading, lot sizes, backtesting),
 Podcast Episode 1 (2026-11-01).
 
 ## Podcast — STANDING INSTRUCTIONS (owner, 2026-11-01): every new episode = exactly the Episode 1 package
