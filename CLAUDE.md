@@ -45,6 +45,7 @@ Read `README.md` for how the site is built. Key rules:
 12 Dari PowerPoint lessons + overview deck, sent to the owner in chat. Generator (python-pptx, `engine.py`, `l00.py`, `l01_04.py`…)
 is kept OUT of `main`: restore with `git checkout 966684a -- _masters` (commit on branch `claude/vibrant-hawking-e78l6p`).
 Wait for the owner's approval/sample PPT before changing or uploading anything.
+Since 2026-12-27 the Courses page has a "Masterclass — Coming soon..." teaser section (`#masterclass`, below Advanced) — only that.
 
 ## Improvement backlog
 - Owner (2026-11-01): do NOT remind them of suggestions after each task any more.

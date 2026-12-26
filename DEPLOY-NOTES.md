@@ -176,6 +176,12 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   ready-made message. Lesson pages rebuilt (they copy the courses header/footer). CSS in `global.css`, assets re-stamped `?v=20261227b`.
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Courses: Masterclass "Coming soon" section (2026-12-27)
+- `courses.html` / `fa/courses.html`: new "Masterclass" / «مستر کلاس» section (`#masterclass`) right below the Advanced
+  course: one-line description + "Coming soon..." / «به‌زودی...». The course content itself is still a draft (not published).
+  CSS in `global.css`, assets re-stamped `?v=20261227c`; lesson pages rebuilt.
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
