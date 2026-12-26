@@ -2446,3 +2446,8 @@ html[lang="fa"] .pp-time { font-family: inherit; }
 .private-foot { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
 .private-foot p { margin: 0; }
 .private-num { color: var(--muted); font-size: 0.95rem; }
+
+/* ===== Courses: Masterclass teaser (2026-12-27) ===== */
+.mc-card { max-width: 780px; border-color: rgba(250, 153, 57, 0.35); background: linear-gradient(135deg, rgba(250,153,57,0.10), rgba(250,153,57,0.02)); }
+.mc-card p { margin: 0 0 1rem; }
+.mc-soon { display: inline-block; padding: 0.4rem 1rem; border-radius: 999px; border: 1px dashed var(--brand-2); color: var(--brand-2); font-weight: 700; letter-spacing: 0.02em; }
