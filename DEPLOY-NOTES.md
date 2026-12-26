@@ -144,6 +144,12 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   New file: `assets/books/the-god-of-trading-honma.jpg` (Forex School cover card). No book file (copyrighted).
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Books page: overview grid (2026-12-26)
+- `books.html` / `fa/books.html` now open with an overview of all books (cover tiles + category filter buttons);
+  tapping a book shows its full introduction (`books.html#<book-id>`, old links still work). CSS changed:
+  `assets/css/global.css`, assets re-stamped `?v=20261226b` on all pages.
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|

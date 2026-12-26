@@ -9,6 +9,7 @@ Read `README.md` for how the site is built. Key rules:
   Books: edit `_books/books.py` (template inside; book file + cover in `assets/books/`), then `python build-books.py`
   before build-fa. STANDING (owner, 2026-12-26): every book the owner names = EN + FA entry with title, author, intro,
   summary + useful extras (`details` quick facts, `ideas` key lessons, `for_whom`, `tip` linked to our courses, `note`).
+  Page = overview grid + category filters; tap a book → its full card (`#id`). Each book needs `cat` + `teaser`.
   Copyrighted books: NO file — `note` says where to get it; cover = our own branded card (see the first book's JPG).
   Books so far: Trading in the Zone (2026-12-26), The God of Trading: Honma (Lee Hyung-do, Korean, 2026-12-26). Owner will send more titles after reviewing the first one.
   Brokers: edit `_brokers/brokers.py`, then run `python build-brokers.py` before build-fa.

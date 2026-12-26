@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Trading books for books.html (built by build-books.py). Text pairs are (English, Dari). Newest first.
 
+Page layout (owner, 2026-12-26): an overview grid of all books with category filters; tapping a book opens its full
+introduction (books.html#<id>). Every book needs `cat` (see CATEGORIES) and a one-sentence `teaser`.
 Owner (2026-12-26): every book = title, author, intro, summary + any useful extras, in English AND Dari.
 If the list is empty the page shows a "coming soon" box.
 
@@ -16,6 +18,9 @@ Template:
 
 dict(
     id="trading-in-the-zone",                 # used for the direct link /books.html#trading-in-the-zone
+    cat="psychology",                         # one of CATEGORIES (filter buttons on the overview)
+    teaser=("One sentence for the overview tile.", "یک جمله برای کارت کتاب در فهرست."),
+    # author_short=("…", "…"),                # optional shorter author line for the overview tile
     title=("Trading in the Zone", "معامله در منطقه"),
     author=("Mark Douglas", "مارک داگلاس"),
     year="2000",                              # optional
@@ -42,12 +47,26 @@ dict(
 ),
 """
 
+# Categories for the filter buttons on the overview (only categories that have books are shown).
+CATEGORIES = {
+    "psychology": ("Trading psychology", "روان‌شناسی معامله‌گری"),
+    "technical": ("Technical analysis", "تحلیل تکنیکال"),
+    "risk": ("Risk & money management", "مدیریت ریسک و سرمایه"),
+    "fundamental": ("Fundamentals & macro", "تحلیل بنیادی و اقتصاد کلان"),
+    "strategy": ("Strategy & systems", "استراتژی و سیستم معاملاتی"),
+    "history": ("Market history & legends", "تاریخ بازار و اسطوره‌ها"),
+}
+
 BOOKS = [
 # ---------------------------------------------------------------------------------------------
 dict(
     id="the-god-of-trading-honma",
+    cat="technical",
+    teaser=("The life and rules of Munehisa Honma, the Japanese rice trader behind the candlestick chart and the Sakata five methods.",
+            "زندگی و قوانین مونه‌هیسا هونما، معامله‌گر برنج ژاپنی و پدید آورندهٔ نمودار کندل و پنج روش ساکاتا."),
     title=("The God of Trading: Honma", "خدای معامله‌گری: هونما"),
     author=("Lee Hyung-do — from the writings of Munehisa Honma", "لی هیونگ‌دو — بر پایهٔ نوشته‌های مونه‌هیسا هونما"),
+    author_short=("Lee Hyung-do", "لی هیونگ‌دو"),
     year="2008",
     pages="335",
     level=("Beginner–intermediate", "مبتدی تا متوسط"),
@@ -124,6 +143,9 @@ dict(
 # ---------------------------------------------------------------------------------------------
 dict(
     id="trading-in-the-zone",
+    cat="psychology",
+    teaser=("Why traders who know a good method still lose — and how thinking in probabilities builds confidence and discipline.",
+            "چرا معامله‌گرانی که روش خوبی بلدند باز هم ضرر می‌کنند — و چگونه تفکر احتمالاتی اعتمادبه‌نفس و انضباط می‌سازد."),
     title=("Trading in the Zone", "معامله‌گری در منطقه"),
     author=("Mark Douglas", "مارک داگلاس"),
     year="2000",
