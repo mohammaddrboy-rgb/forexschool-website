@@ -122,7 +122,7 @@ BOOKS_JS = r"""
   var root = document.getElementById('bk3'); if (!root) return;
   root.classList.add('bk3-js');
   var fa = document.documentElement.lang === 'fa', baseTitle = document.title;
-  var details = root.querySelectorAll('.bk3-detail');
+  var details = root.querySelectorAll('.bk3-detail'), last = null;
   function show() {
     var id = decodeURIComponent(location.hash.slice(1)), open = null;
     details.forEach(function (d) { var on = d.getAttribute('data-book') === id; d.classList.toggle('is-open', on); if (on) open = d; });
@@ -130,12 +130,17 @@ BOOKS_JS = r"""
     if (open) {
       document.title = open.getAttribute(fa ? 'data-title-fa' : 'data-title-en');
       if (window.gsap) gsap.set(open.querySelectorAll('.card, .prose > *'), { opacity: 1, y: 0 });
-      open.scrollIntoView({ block: 'start' });
     } else {
       document.title = baseTitle;
-      if (id === 'all') root.scrollIntoView({ block: 'start' });
     }
     if (window.ScrollTrigger) ScrollTrigger.refresh();
+    var target = open || (id === 'all' ? root : (last && root.querySelector('.bk3-tile[href="#' + last + '"]')));
+    last = open ? open.getAttribute('data-book') : null;
+    if (target) { jump(target); requestAnimationFrame(function () { jump(target); }); setTimeout(function () { jump(target); }, 250); }
+  }
+  function jump(el) {   // instant (not smooth) so it lands at the top of the book on every phone
+    var nav = document.querySelector('.nav'), off = (nav ? nav.getBoundingClientRect().bottom : 70) + 12;
+    window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - off), behavior: 'instant' });
   }
   root.querySelectorAll('.bk3-filter').forEach(function (b) {
     b.addEventListener('click', function () {
