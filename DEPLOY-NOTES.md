@@ -150,6 +150,11 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   `assets/css/global.css`, assets re-stamped `?v=20261226b` on all pages.
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Books page: mobile scroll fix (2026-12-26)
+- `books.html` / `fa/books.html`: opening a book (tile, next/previous, shared link) now always lands at the top of the book on
+  phones; going back returns to that book's tile. Only these two pages changed (inline script).
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
