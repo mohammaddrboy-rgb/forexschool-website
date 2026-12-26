@@ -163,6 +163,12 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   (`global.css`, assets re-stamped `?v=20261226c` on all pages).
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Books in the main menu (2026-12-27)
+- All pages (EN + `/fa/`): "Books" / «کتاب‌ها» added to the top menu between Podcast and FAQ (also in the phone menu);
+  highlighted on the Books page. Menu spacing tightened slightly at 961–1180 px so the 9 items fit (`global.css`,
+  assets re-stamped `?v=20261227`).
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|

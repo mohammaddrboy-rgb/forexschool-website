@@ -170,7 +170,8 @@ def build():
     top = top.replace("https://forexschool.store/courses.html", "https://forexschool.store/books.html")
     top = re.sub(r'  <link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", top)
     top = re.sub(r'  <script type="application/ld\+json">.*?</script>\n', "", top, flags=re.S)
-    top = top.replace('<a href="/courses.html" class="active">', '<a href="/courses.html">')   # Books is footer-only
+    top = top.replace('<a href="/courses.html" class="active">', '<a href="/courses.html">')
+    top = top.replace('<a href="/books.html">', '<a href="/books.html" class="active">', 1)   # Books is in the main menu (2026-12-27)
     bottom = re.sub(r'  <script src="/assets/js/lessons\.js[^"]*" defer></script>\n', "", bottom)
     bottom = bottom.replace("Join the WhatsApp channel to get the lessons", "Join the Forex School WhatsApp channel")
     bottom = bottom.replace("برای دریافت درس‌ها به کانال واتساپ بپیوند", "به کانال واتساپ مکتب فارکس بپیوندید")
