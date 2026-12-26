@@ -45,6 +45,84 @@ dict(
 BOOKS = [
 # ---------------------------------------------------------------------------------------------
 dict(
+    id="the-god-of-trading-honma",
+    title=("The God of Trading: Honma", "خدای معامله‌گری: هونما"),
+    author=("Lee Hyung-do — from the writings of Munehisa Honma", "لی هیونگ‌دو — بر پایهٔ نوشته‌های مونه‌هیسا هونما"),
+    year="2008",
+    pages="335",
+    level=("Beginner–intermediate", "مبتدی تا متوسط"),
+    focus=("Candlesticks & market psychology", "کندل‌ها و روان‌شناسی بازار"),
+    cover="/assets/books/the-god-of-trading-honma.jpg",
+    intro=("The God of Trading: Honma (Korean title <em>거래의 신, 혼마</em>) tells the story and the trading wisdom of Munehisa Honma, the 18th-century Japanese rice merchant from Sakata who is traditionally credited with inventing the candlestick chart. "
+           "The Korean author and translator Lee Hyung-do compiled and explained Honma's own writings and added the background of his life, so the book is part biography and part trading manual. "
+           "It is the story behind the candles every forex trader looks at today — and a reminder that the psychology of the market has not changed in 250 years.",
+           "کتاب «خدای معامله‌گری: هونما» داستان زندگی و حکمت معاملاتی مونه‌هیسا هونما را روایت می‌کند — بازرگان برنج ژاپنی در سدهٔ هجدهم از شهر ساکاتا که به‌طور سنتی او را مخترع نمودار کندل می‌دانند. "
+           "نویسنده و مترجم کره‌ای، لی هیونگ‌دو، نوشته‌های خود هونما را گردآوری و شرح داده و پیشینهٔ زندگی او را به آن افزوده است؛ بنابراین کتاب بخشی زندگی‌نامه و بخشی راهنمای معامله‌گری است. "
+           "این داستانِ پشت کندل‌هایی است که امروز هر معامله‌گر فارکس به آن‌ها نگاه می‌کند — و یادآوری این‌که روان‌شناسی بازار در ۲۵۰ سال گذشته تغییری نکرده است."),
+    details=[
+        (("Original title", "عنوان اصلی"), ("거래의 신, 혼마 (Korean)", "<bdi>거래의 신, 혼마</bdi> (کره‌ای)")),
+        (("Subtitle", "زیرعنوان"), ("The founder of candlestick charts and the Sakata method", "بنیان‌گذار نمودار کندل و روش ساکاتا")),
+        (("Published", "ناشر و سال"), ("Iremedia, Seoul — 2008 (revised edition; also as an e-book)", "ایره‌مدیا، سئول — ۲۰۰۸ (ویرایش بازنگری‌شده؛ نسخهٔ الکترونیکی هم دارد)")),
+        (("Length", "حجم"), ("335 pages", "۳۳۵ صفحه")),
+        (("Who was Honma?", "هونما که بود؟"), ("Munehisa Honma (18th century), rice trader at the Dojima exchange in Osaka", "مونه‌هیسا هونما (سدهٔ هجدهم)، معامله‌گر برنج در بازار دوجیمای اوساکا")),
+        (("Language", "زبان"), ("Korean", "کره‌ای")),
+    ],
+    summary=[
+        ("The first part of the book takes you to Japan in the 1700s. Rice was the country's money, and in Osaka the Dojima rice exchange traded not only real rice but also contracts for future rice — one of the first organised futures markets in the world. "
+         "Honma, the son of a wealthy merchant family in Sakata, studied this market for years: he recorded prices day after day, followed the weather and harvests, and is said to have used a chain of messengers to bring prices from Osaka faster than anyone else. "
+         "He became so rich that a folk song of the time said no one could match the Honma family.",
+         "بخش نخست کتاب شما را به ژاپن سدهٔ هجدهم می‌برد. برنج پول آن کشور بود و در اوساکا بازار برنج دوجیما نه‌تنها برنج واقعی، بلکه قراردادهای برنج آینده را هم معامله می‌کرد — یکی از نخستین بازارهای آتی سازمان‌یافته در جهان. "
+         "هونما، فرزند یک خانوادهٔ ثروتمند بازرگان در ساکاتا، سال‌ها این بازار را مطالعه کرد: قیمت‌ها را روز به روز ثبت می‌کرد، آب‌وهوا و برداشت محصول را دنبال می‌کرد و گفته می‌شود با زنجیره‌ای از پیک‌ها قیمت‌های اوساکا را زودتر از همه به دست می‌آورد. "
+         "او چنان ثروتمند شد که در ترانه‌ای مردمی آن زمان گفته می‌شد هیچ‌کس به پای خانوادهٔ هونما نمی‌رسد."),
+        ("The heart of the book is Honma's method. By drawing each day's open, high, low and close as a candle, he could see the emotions of buyers and sellers — joy, fear, hope and doubt — in a single picture. "
+         "From these candles he built the \"Sakata five methods\" (in Korea called the Sakata strategy): five groups of three-part patterns that show tops, bottoms, strong trends and pauses. "
+         "The author stresses that memorising the shapes is not enough: you must understand which crowd behaviour creates each pattern and why it often leads to the next move.",
+         "قلب کتاب، روش هونماست. او با کشیدن قیمت باز شدن، بالاترین، پایین‌ترین و بسته شدن هر روز به شکل یک کندل، احساسات خریداران و فروشندگان — شادی، ترس، امید و تردید — را در یک تصویر می‌دید. "
+         "او از این کندل‌ها «پنج روش ساکاتا» را ساخت: پنج گروه الگوی سه‌بخشی که سقف‌ها، کف‌ها، روندهای قوی و توقف‌ها را نشان می‌دهند. "
+         "نویسنده تأکید می‌کند که حفظ کردن شکل‌ها کافی نیست: باید بفهمید کدام رفتار جمعی هر الگو را می‌سازد و چرا اغلب به حرکت بعدی می‌انجامد."),
+        ("The last part presents Honma's own rules — 58 short lessons on patience, timing and self-control, preserved in his secret notes (\"Honma's vision\"). "
+         "Again and again he warns against greed and haste: wait for the right moment, don't chase a market that has already run, admit a mistake quickly, and know that sometimes the best position is to stay out and rest. "
+         "The book closes with the idea that a great trader needs not only skill but the honest character of a good merchant.",
+         "بخش پایانی، قوانین خود هونما را ارائه می‌کند — ۵۸ درس کوتاه دربارهٔ صبر، زمان‌بندی و خویشتن‌داری که در یادداشت‌های پنهان او («بینش هونما») حفظ شده‌اند. "
+         "او بارها از طمع و عجله برحذر می‌دارد: منتظر لحظهٔ درست بمانید، بازاری را که حرکتش را کرده دنبال نکنید، اشتباه را زود بپذیرید و بدانید که گاهی بهترین موقعیت، بیرون ماندن و استراحت است. "
+         "کتاب با این ایده تمام می‌شود که یک معامله‌گر بزرگ نه‌تنها به مهارت، بلکه به منش درستکار یک بازرگان خوب نیاز دارد."),
+    ],
+    ideas=[
+        (("The Sakata five methods", "پنج روش ساکاتا"), [
+            ("<strong>Three mountains (San-zan):</strong> three peaks at the top of a rise — a sign the uptrend may be ending, like today's triple top or head and shoulders.",
+             "<strong>سه کوه (سان‌زان):</strong> سه قله در بالای یک صعود — نشانهٔ پایان احتمالی روند صعودی، مانند سقف سه‌قلو یا سر و شانهٔ امروزی."),
+            ("<strong>Three rivers (San-sen):</strong> the mirror image at the bottom — patterns showing that selling is drying up.",
+             "<strong>سه رود (سان‌سن):</strong> تصویر آینه‌ای آن در کف — الگوهایی که نشان می‌دهند فشار فروش در حال تمام شدن است."),
+            ("<strong>Three gaps (San-ku):</strong> after three gaps in the same direction the move is stretched — time to take profit, not to chase.",
+             "<strong>سه گپ (سان‌کو):</strong> پس از سه گپ در یک جهت، حرکت بیش از حد کشیده شده — وقت برداشتن سود است، نه دنبال کردن قیمت."),
+            ("<strong>Three soldiers (San-pei):</strong> three strong candles in a row — the start of a powerful advance (or, as three black crows, a decline).",
+             "<strong>سه سرباز (سان‌پئی):</strong> سه کندل قوی پشت سر هم — آغاز یک صعود قدرتمند (یا به شکل سه کلاغ سیاه، یک نزول)."),
+            ("<strong>Three methods (San-po):</strong> a short pause inside a trend before it continues — and the lesson that resting is part of trading.",
+             "<strong>سه روش (سان‌پو):</strong> توقفی کوتاه درون روند پیش از ادامهٔ آن — و این درس که استراحت بخشی از معامله‌گری است."),
+        ]),
+        (("Honma's lessons that still work in forex", "درس‌های هونما که هنوز در فارکس کار می‌کنند"), [
+            ("Every candle is a record of fear and greed — read the emotion, not just the shape.", "هر کندل ثبتی از ترس و طمع است — احساس را بخوانید، نه فقط شکل را."),
+            ("Don't rush in: when the market has already moved far, wait for the pullback.", "عجله نکنید: وقتی بازار مسیر زیادی رفته، منتظر پولبک بمانید."),
+            ("When everyone is bullish, be careful — the crowd is often wrong at extremes.", "وقتی همه خوش‌بین‌اند، محتاط باشید — جمعیت در نقطه‌های افراطی اغلب اشتباه می‌کند."),
+            ("Cut a losing position quickly once you see you were wrong.", "وقتی دیدید اشتباه کرده‌اید، معاملهٔ ضررده را سریع ببندید."),
+            ("Not trading is also a position — rest when the picture is unclear.", "معامله نکردن هم یک موقعیت است — وقتی تصویر روشن نیست، استراحت کنید."),
+        ]),
+    ],
+    for_whom=("Traders who already use candlesticks and want to understand where they came from and the psychology behind them, and anyone who enjoys market history. "
+              "Read it after our articles on Japanese candlesticks and chart patterns, or Basic course lessons on chart reading — the book will mean much more once you know the basic candles. "
+              "Note that in forex, gaps (San-ku) appear mainly at the weekly open, so that method is used less than on stock charts.",
+              "معامله‌گرانی که از کندل‌ها استفاده می‌کنند و می‌خواهند بدانند از کجا آمده‌اند و چه روان‌شناسی‌ای پشت آن‌هاست، و هر کسی که تاریخ بازار را دوست دارد. "
+              "آن را پس از مقاله‌های ما دربارهٔ کندل‌های ژاپنی و الگوهای نموداری، یا درس‌های خواندن نمودار در دورهٔ مقدماتی بخوانید — وقتی کندل‌های پایه را بشناسید، کتاب معنای بسیار بیشتری پیدا می‌کند. "
+              "توجه داشته باشید که در فارکس گپ (سان‌کو) بیشتر در باز شدن هفتگی بازار دیده می‌شود، پس این روش کمتر از نمودار سهام کاربرد دارد."),
+    tip=("Open the daily chart of EUR/USD or gold, go back one year and look for each of the five Sakata patterns. Mark every example, then note what price did over the next five candles. "
+         "You will quickly see which patterns work best at support and resistance — and which ones fail in the middle of nowhere. We practise exactly this kind of chart reading in our courses.",
+         "نمودار روزانهٔ <bdi>EUR/USD</bdi> یا طلا را باز کنید، یک سال به عقب بروید و دنبال هر یک از پنج الگوی ساکاتا بگردید. هر نمونه را علامت بزنید و ببینید قیمت در پنج کندل بعدی چه کرد. "
+         "به‌سرعت خواهید دید کدام الگوها در حمایت و مقاومت بهتر کار می‌کنند — و کدام‌ها در وسط نمودار شکست می‌خورند. ما دقیقاً همین نوع خواندن نمودار را در دوره‌های خود تمرین می‌کنیم."),
+    note=("This book is protected by copyright, so we don't share it as a file. It is published in Korean (print and e-book) and sold by Korean bookshops online.",
+          "این کتاب دارای حق نشر است، بنابراین آن را به‌صورت فایل منتشر نمی‌کنیم. این کتاب به زبان کره‌ای (چاپی و الکترونیکی) منتشر شده و در کتاب‌فروشی‌های آنلاین کره‌ای به فروش می‌رسد."),
+),
+# ---------------------------------------------------------------------------------------------
+dict(
     id="trading-in-the-zone",
     title=("Trading in the Zone", "معامله‌گری در منطقه"),
     author=("Mark Douglas", "مارک داگلاس"),
