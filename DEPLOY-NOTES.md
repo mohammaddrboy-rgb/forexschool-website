@@ -155,6 +155,14 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   phones; going back returns to that book's tile. Only these two pages changed (inline script).
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Books: 10 new books (2026-12-26)
+- `books.html` / `fa/books.html`: +10 books (now 12): Thinking in Bets, Naked Forex, Trade Your Way to Financial Freedom,
+  Day Trading and Swing Trading the Currency Market, The Daily Trading Coach, Trading for a Living, Market Wizards,
+  Reminiscences of a Stock Operator, Technical Analysis of the Financial Markets, Japanese Candlestick Charting Techniques.
+  New cover files in `assets/books/` (10 JPGs). On phones the category buttons are now one swipeable row
+  (`global.css`, assets re-stamped `?v=20261226c` on all pages).
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
