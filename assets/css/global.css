@@ -2370,6 +2370,14 @@ html[lang="fa"] .pp-time { font-family: inherit; }
 .bk2-dl { gap: 0.5rem; }
 .bk2-dl svg { width: 20px; height: 20px; fill: currentColor; }
 .bk2-meta { font-weight: 600; opacity: 0.75; font-size: 0.88em; }
+.bk2-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem; margin: 0 0 1.3rem; }
+.bk2-facts div { background: var(--card-2, rgba(255,255,255,0.03)); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.85rem; }
+.bk2-facts dt { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.15rem; }
+.bk2-facts dd { margin: 0; color: var(--text); font-weight: 600; line-height: 1.5; }
+.bk2-book .prose { margin-bottom: 1.3rem; }
+.bk2-book .prose ul.check li { color: var(--muted); line-height: 1.75; }
+.bk2-tip { border: 1px solid rgba(250, 153, 57, 0.35); background: rgba(250, 153, 57, 0.06); border-radius: 12px; padding: 1rem 1.15rem 0.2rem; margin-bottom: 1.3rem; }
+.bk2-note { margin: 0 !important; font-size: 0.92rem; }
 @media (max-width: 720px) {
   .bk2-book { grid-template-columns: 1fr; }
   .bk2-cover { max-width: 220px; margin-inline: auto; width: 100%; }
