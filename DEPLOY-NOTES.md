@@ -169,6 +169,13 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   assets re-stamped `?v=20261227`).
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Courses: group / one-to-one note + Private Courses section (2026-12-27)
+- `courses.html` / `fa/courses.html`: a short paragraph under the page intro saying both courses can be taken in a
+  group or individually (links down to the new section), and a new "Private Courses" / «دوره‌های خصوصی» section
+  (`#private`, after the Advanced course) with a WhatsApp button that opens a chat with the owner's number and a
+  ready-made message. Lesson pages rebuilt (they copy the courses header/footer). CSS in `global.css`, assets re-stamped `?v=20261227b`.
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
