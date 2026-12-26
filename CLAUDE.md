@@ -11,7 +11,10 @@ Read `README.md` for how the site is built. Key rules:
   summary + useful extras (`details` quick facts, `ideas` key lessons, `for_whom`, `tip` linked to our courses, `note`).
   Page = overview grid + category filters; tap a book → its full card (`#id`). Each book needs `cat` + `teaser`.
   Copyrighted books: NO file — `note` says where to get it; cover = our own branded card (see the first book's JPG).
-  Books so far: Trading in the Zone (2026-12-26), The God of Trading: Honma (Lee Hyung-do, Korean, 2026-12-26). Owner will send more titles after reviewing the first one.
+  Books so far (12): Trading in the Zone, The God of Trading: Honma (owner's picks), + 10 chosen by Claude (2026-12-26):
+  Thinking in Bets, Naked Forex, Trade Your Way to Financial Freedom, Day Trading & Swing Trading the Currency Market (Lien),
+  The Daily Trading Coach, Trading for a Living, Market Wizards, Reminiscences of a Stock Operator, Murphy's Technical
+  Analysis of the Financial Markets, Nison's Japanese Candlestick Charting Techniques. Don't add duplicates.
   Brokers: edit `_brokers/brokers.py`, then run `python build-brokers.py` before build-fa.
   Live brokers: TraderTok (2026-12-03). EVERY broker follows the same format (owner, 2026-12-03, template in the file):
   short intro + company/regulation, accounts & costs (spread, commission, swap, leverage), platforms, deposits &
