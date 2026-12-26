@@ -50,6 +50,21 @@ def book_card(b):
                   % (html.escape(b["link"]), bi(("Official page", "صفحهٔ رسمی کتاب"))))
     else:
         action = ""
+    if b.get("note"):   # e.g. why there is no download, where to get the book
+        action += '<p class="bk2-note"><span aria-hidden="true">📖</span> %s</p>' % bi(b["note"])
+    extra = ""
+    if b.get("details"):   # quick facts table: [(label pair, value pair)]
+        extra += '<h3 class="bk2-h">%s</h3><dl class="bk2-facts">%s</dl>' % (
+            bi(("The book at a glance", "کتاب در یک نگاه")),
+            "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (bi(k), bi(v)) for k, v in b["details"]))
+    if b.get("ideas"):     # [(title pair or None, [pairs])] — one or more lists
+        for t, items in b["ideas"]:
+            extra += '<h3 class="bk2-h">%s</h3><div class="prose"><ul class="check">%s</ul></div>' % (
+                bi(t), "".join("<li>%s</li>" % bi(i) for i in items))
+    if b.get("for_whom"):
+        extra += '<h3 class="bk2-h">%s</h3><p>%s</p>' % (bi(("Who should read it", "این کتاب برای چه کسی است")), bi(b["for_whom"]))
+    if b.get("tip"):
+        extra += '<div class="bk2-tip"><h3 class="bk2-h">%s</h3><p>%s</p></div>' % (bi(("Put it into practice", "از خواندن تا اجرا")), bi(b["tip"]))
     return """
         <article class="card bk2-book" id="%(id)s">
           <div class="bk2-cover"><img src="%(cover)s" alt="%(alt)s" loading="lazy"></div>
@@ -60,14 +75,14 @@ def book_card(b):
             <h3 class="bk2-h">%(intro_t)s</h3>
             <p>%(intro)s</p>
             <h3 class="bk2-h">%(sum_t)s</h3>
-            <div class="bk2-summary">%(summary)s</div>
+            <div class="bk2-summary">%(summary)s</div>%(extra)s
             <div class="bk2-actions">%(action)s</div>
           </div>
         </article>""" % {
         "id": b["id"], "cover": b["cover"], "alt": html.escape("%s — %s" % (b["title"][0], b["author"][0])),
         "title": bi(b["title"]), "by": bi(("by " + b["author"][0], "نویسنده: " + b["author"][1])),
         "chips": "".join(chips), "intro_t": bi(("About the book", "معرفی کتاب")), "intro": bi(b["intro"]),
-        "sum_t": bi(("Summary", "خلاصهٔ کتاب")), "summary": summary, "action": action,
+        "sum_t": bi(("Summary", "خلاصهٔ کتاب")), "summary": summary, "extra": extra, "action": action,
     }
 
 def build():
@@ -79,10 +94,10 @@ def build():
     top = top.replace('data-title-en="Courses | Forex School"', 'data-title-en="Trading Books | Forex School"')
     top = top.replace('data-title-fa="درس‌ها | مکتب فارکس"', 'data-title-fa="کتاب‌های معامله‌گری | مکتب فارکس"')
     top = re.sub(r"<title>.*?</title>", "<title>Trading Books | Forex School</title>", top, count=1)
-    desc = "Trading books recommended by Forex School — an introduction to each book and its author, a short summary, and a download link. In Dari and English."
+    desc = "Trading books recommended by Forex School — an introduction to each book and its author, a summary, key lessons and how to put them into practice. In Dari and English."
     top = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + desc, top, count=1)
     top = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + "Trading Books | Forex School", top, count=1)
-    top = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + "Trading books with an introduction, summary and download link", top, count=1)
+    top = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + "Trading books with an introduction, summary and key lessons", top, count=1)
     top = top.replace("https://forexschool.store/courses.html", "https://forexschool.store/books.html")
     top = re.sub(r'  <link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", top)
     top = re.sub(r'  <script type="application/ld\+json">.*?</script>\n', "", top, flags=re.S)
@@ -126,8 +141,8 @@ def build():
 
 """ % {
         "h1": bi(('Trading <span class="accent">Books</span>', 'کتاب‌های <span class="accent">معامله‌گری</span>')),
-        "intro": bi(("Good books shorten the learning curve. Here we introduce trading books worth reading — what each one is about and who wrote it, a short summary of its main ideas, and a link to download it.",
-                     "کتاب‌های خوب مسیر یادگیری را کوتاه‌تر می‌کنند. در اینجا کتاب‌های معامله‌گری ارزشمند را معرفی می‌کنیم — موضوع هر کتاب و نویسندهٔ آن، خلاصه‌ای کوتاه از ایده‌های اصلی و لینک دانلود.")),
+        "intro": bi(("Good books shorten the learning curve. Here we introduce trading books worth reading — what each one is about and who wrote it, a summary of its main ideas, the key lessons and how to put them into practice.",
+                     "کتاب‌های خوب مسیر یادگیری را کوتاه‌تر می‌کنند. در اینجا کتاب‌های معامله‌گری ارزشمند را معرفی می‌کنیم — موضوع هر کتاب و نویسندهٔ آن، خلاصه‌ای از ایده‌های اصلی، درس‌های کلیدی و راه به کار بستن آن‌ها.")),
         "listing": listing,
     }
     write("books.html", top + body + bottom)

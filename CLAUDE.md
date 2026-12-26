@@ -7,8 +7,10 @@ Read `README.md` for how the site is built. Key rules:
   Lessons: edit `_lessons/*.py` (never `lessons/*.html`), then run `python build-lessons.py` before build-fa.
   Articles: edit `_articles/articles.py` (newest first), then run `python build-articles.py` before build-fa.
   Books: edit `_books/books.py` (template inside; book file + cover in `assets/books/`), then `python build-books.py`
-  before build-fa. List is EMPTY until the owner sends the first book (owner, 2026-11-02): intro (main focus, author…),
-  a couple of summary paragraphs, download link. Only publish files Forex School may share (else use `link`).
+  before build-fa. STANDING (owner, 2026-12-26): every book the owner names = EN + FA entry with title, author, intro,
+  summary + useful extras (`details` quick facts, `ideas` key lessons, `for_whom`, `tip` linked to our courses, `note`).
+  Copyrighted books: NO file — `note` says where to get it; cover = our own branded card (see the first book's JPG).
+  Books so far: Trading in the Zone (2026-12-26). Owner will send more titles after reviewing the first one.
   Brokers: edit `_brokers/brokers.py`, then run `python build-brokers.py` before build-fa.
   Live brokers: TraderTok (2026-12-03). EVERY broker follows the same format (owner, 2026-12-03, template in the file):
   short intro + company/regulation, accounts & costs (spread, commission, swap, leverage), platforms, deposits &

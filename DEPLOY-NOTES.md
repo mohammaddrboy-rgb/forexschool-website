@@ -133,6 +133,12 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   lot-sizes-standard-mini-micro, how-to-backtest-a-trading-strategy. `articles.html`, `fa/articles.html` and `sitemap.xml` updated.
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Books: first book (2026-12-26)
+- `books.html` / `fa/books.html` now show the first book, Trading in the Zone (Mark Douglas) — intro, summary, quick facts,
+  key lessons, who it is for, practice tip. New file: `assets/books/trading-in-the-zone.jpg` (Forex School cover card).
+  No book file is shared (copyrighted). CSS changed (`global.css`, assets re-stamped ?v=20261226).
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|
