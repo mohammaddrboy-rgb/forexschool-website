@@ -139,6 +139,11 @@ nothing needs to be done for them any more — every deploy is just step 1 + ste
   No book file is shared (copyrighted). CSS changed (`global.css`, assets re-stamped ?v=20261226).
 - Deploy: merge to `main`, then run `publish-site` on the server.
 
+## Books: second book (2026-12-26)
+- `books.html` / `fa/books.html`: added The God of Trading: Honma (Lee Hyung-do, Korean, 2008) at the top.
+  New file: `assets/books/the-god-of-trading-honma.jpg` (Forex School cover card). No book file (copyrighted).
+- Deploy: merge to `main`, then run `publish-site` on the server.
+
 ## Removed pages (history — `publish-site` now deletes removed files automatically)
 | Since | File(s) | Why |
 |---|---|---|

@@ -10,7 +10,7 @@ Read `README.md` for how the site is built. Key rules:
   before build-fa. STANDING (owner, 2026-12-26): every book the owner names = EN + FA entry with title, author, intro,
   summary + useful extras (`details` quick facts, `ideas` key lessons, `for_whom`, `tip` linked to our courses, `note`).
   Copyrighted books: NO file — `note` says where to get it; cover = our own branded card (see the first book's JPG).
-  Books so far: Trading in the Zone (2026-12-26). Owner will send more titles after reviewing the first one.
+  Books so far: Trading in the Zone (2026-12-26), The God of Trading: Honma (Lee Hyung-do, Korean, 2026-12-26). Owner will send more titles after reviewing the first one.
   Brokers: edit `_brokers/brokers.py`, then run `python build-brokers.py` before build-fa.
   Live brokers: TraderTok (2026-12-03). EVERY broker follows the same format (owner, 2026-12-03, template in the file):
   short intro + company/regulation, accounts & costs (spread, commission, swap, leverage), platforms, deposits &
