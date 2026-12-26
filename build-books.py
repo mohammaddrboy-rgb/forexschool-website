@@ -28,6 +28,38 @@ def bi(pair):
 
 DL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z"/></svg>'
 
+def tile(b):
+    cat = B.CATEGORIES[b["cat"]]
+    return """
+          <a class="bk3-tile" href="#%(id)s" data-cat="%(cat)s">
+            <span class="bk3-cover"><img src="%(cover)s" alt="%(alt)s" loading="lazy"></span>
+            <span class="bk3-info">
+              <span class="bk3-chip">%(catn)s</span>
+              <span class="bk3-title">%(title)s</span>
+              <span class="bk3-author">%(author)s</span>
+              <span class="bk3-teaser">%(teaser)s</span>
+              <span class="bk3-more">%(more)s</span>
+            </span>
+          </a>""" % {"id": b["id"], "cat": b["cat"], "cover": b["cover"],
+                     "alt": html.escape("%s — %s" % (b["title"][0], b["author"][0])),
+                     "catn": bi(cat), "title": bi(b["title"]), "author": bi(b.get("author_short", b["author"])),
+                     "teaser": bi(b["teaser"]), "more": bi(("Read the introduction & summary →", "معرفی و خلاصهٔ کتاب ←"))}
+
+def detail(b, prev, nxt):
+    def nav(x, dirn):
+        if not x:
+            return "<span></span>"
+        lab = {"prev": ("← Previous book", "→ کتاب قبلی"), "next": ("Next book →", "کتاب بعدی ←")}[dirn]
+        return '<a class="bk3-nav-%s" href="#%s"><small>%s</small><b>%s</b></a>' % (dirn, x["id"], bi(lab), bi(x["title"]))
+    return """
+      <section class="bk3-detail" id="book-%(id)s" data-book="%(id)s" data-title-en="%(ten)s" data-title-fa="%(tfa)s">
+        <a class="bk3-back" href="#all">%(back)s</a>%(card)s
+        <nav class="bk3-nav" aria-label="Book navigation">%(prev)s%(next)s</nav>
+      </section>""" % {"id": b["id"], "ten": html.escape(re.sub("<[^>]+>", "", b["title"][0]) + " | Forex School"),
+                       "tfa": html.escape(re.sub("<[^>]+>", "", b["title"][1]) + " | مکتب فارکس"),
+                       "back": bi(("← All books", "→ همهٔ کتاب‌ها")), "card": book_card(b),
+                       "prev": nav(prev, "prev"), "next": nav(nxt, "next")}
+
 def book_card(b):
     chips = ['<span class="chip-lite bk2-focus">%s</span>' % bi(b["focus"])]
     if b.get("level"):
@@ -85,6 +117,38 @@ def book_card(b):
         "sum_t": bi(("Summary", "خلاصهٔ کتاب")), "summary": summary, "extra": extra, "action": action,
     }
 
+BOOKS_JS = r"""
+(function () {
+  var root = document.getElementById('bk3'); if (!root) return;
+  root.classList.add('bk3-js');
+  var fa = document.documentElement.lang === 'fa', baseTitle = document.title;
+  var details = root.querySelectorAll('.bk3-detail');
+  function show() {
+    var id = decodeURIComponent(location.hash.slice(1)), open = null;
+    details.forEach(function (d) { var on = d.getAttribute('data-book') === id; d.classList.toggle('is-open', on); if (on) open = d; });
+    root.classList.toggle('bk3-reading', !!open);
+    if (open) {
+      document.title = open.getAttribute(fa ? 'data-title-fa' : 'data-title-en');
+      if (window.gsap) gsap.set(open.querySelectorAll('.card, .prose > *'), { opacity: 1, y: 0 });
+      open.scrollIntoView({ block: 'start' });
+    } else {
+      document.title = baseTitle;
+      if (id === 'all') root.scrollIntoView({ block: 'start' });
+    }
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  }
+  root.querySelectorAll('.bk3-filter').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      root.querySelectorAll('.bk3-filter').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      root.querySelectorAll('.bk3-tile').forEach(function (t) { t.hidden = !(f === 'all' || t.getAttribute('data-cat') === f); });
+    });
+  });
+  window.addEventListener('hashchange', show);
+  show();
+})();
+"""
+
 def build():
     src = read("courses.html")
     head_end = src.index('<div class="nav-backdrop"></div>\n') + len('<div class="nav-backdrop"></div>\n')
@@ -110,10 +174,29 @@ def build():
     seen = set()
     for b in B.BOOKS:
         assert b["id"] not in seen, b["id"]; seen.add(b["id"])
-        for k in ("title", "author", "focus", "cover", "intro", "summary"):
+        for k in ("title", "author", "focus", "cover", "intro", "summary", "cat", "teaser"):
             assert b.get(k), (b["id"], "missing " + k)
     if n:
-        listing = '\n      <div class="bk2-list">%s\n      </div>' % "".join(book_card(b) for b in B.BOOKS)
+        used = [c for c in B.CATEGORIES if any(b["cat"] == c for b in B.BOOKS)]
+        chips = '<button type="button" class="bk3-filter is-on" data-f="all">%s <span>%s</span></button>' % (
+            bi(("All books", "همهٔ کتاب‌ها")), bi((str(n), fa(n))))
+        for c in used:
+            k = sum(1 for b in B.BOOKS if b["cat"] == c)
+            chips += '<button type="button" class="bk3-filter" data-f="%s">%s <span>%s</span></button>' % (c, bi(B.CATEGORIES[c]), bi((str(k), fa(k))))
+        bs = B.BOOKS
+        listing = """
+      <div class="bk3" id="bk3">
+        <div class="bk3-overview" id="all">
+          <div class="bk3-filters" role="toolbar" aria-label="Filter books">%s</div>
+          <div class="bk3-grid">%s
+          </div>
+        </div>
+        <div class="bk3-details">%s
+        </div>
+      </div>
+      <script>%s</script>""" % (chips, "".join(tile(b) for b in bs),
+                                 "".join(detail(b, bs[i - 1] if i else None, bs[i + 1] if i + 1 < len(bs) else None) for i, b in enumerate(bs)),
+                                 BOOKS_JS)
     else:
         listing = """
       <div class="empty-state">
@@ -141,8 +224,8 @@ def build():
 
 """ % {
         "h1": bi(('Trading <span class="accent">Books</span>', 'کتاب‌های <span class="accent">معامله‌گری</span>')),
-        "intro": bi(("Good books shorten the learning curve. Here we introduce trading books worth reading — what each one is about and who wrote it, a summary of its main ideas, the key lessons and how to put them into practice.",
-                     "کتاب‌های خوب مسیر یادگیری را کوتاه‌تر می‌کنند. در اینجا کتاب‌های معامله‌گری ارزشمند را معرفی می‌کنیم — موضوع هر کتاب و نویسندهٔ آن، خلاصه‌ای از ایده‌های اصلی، درس‌های کلیدی و راه به کار بستن آن‌ها.")),
+        "intro": bi(("Good books shorten the learning curve. Browse the trading books we recommend, then tap a book to read its introduction, summary, key lessons and how to put them into practice.",
+                     "کتاب‌های خوب مسیر یادگیری را کوتاه‌تر می‌کنند. کتاب‌های معامله‌گری پیشنهادی ما را ببینید و روی هر کتاب بزنید تا معرفی، خلاصه، درس‌های کلیدی و راه به کار بستن آن را بخوانید.")),
         "listing": listing,
     }
     write("books.html", top + body + bottom)
